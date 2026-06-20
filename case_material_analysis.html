@@ -1,0 +1,757 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LexisPilot AI - Case Material Analysis</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Source+Serif+4:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+      }
+    </style>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#bec6e0",
+              "on-surface": "#0b1c30",
+              "surface-tint": "#565e74",
+              "on-primary-fixed-variant": "#3f465c",
+              "primary-fixed": "#dae2fd",
+              "on-primary-container": "#7c839b",
+              "on-secondary-fixed-variant": "#003ea8",
+              "inverse-on-surface": "#eaf1ff",
+              "primary-fixed-dim": "#bec6e0",
+              "on-tertiary-fixed-variant": "#594410",
+              "secondary-container": "#316bf3",
+              surface: "#f8f9ff",
+              "on-background": "#0b1c30",
+              "tertiary-fixed": "#ffdf9d",
+              "on-primary-fixed": "#131b2e",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#b4c5ff",
+              error: "#ba1a1a",
+              "surface-container-low": "#eff4ff",
+              primary: "#000000",
+              "surface-container-high": "#dce9ff",
+              secondary: "#0051d5",
+              "on-tertiary-fixed": "#251a00",
+              "on-secondary-fixed": "#00174b",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#e2c383",
+              "on-tertiary-container": "#9b8047",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#f8f9ff",
+              "surface-container-highest": "#d3e4fe",
+              "tertiary-container": "#251a00",
+              "surface-dim": "#cbdbf5",
+              "error-container": "#ffdad6",
+              outline: "#76777d",
+              background: "#f8f9ff",
+              "on-secondary-container": "#fefcff",
+              "outline-variant": "#c6c6cd",
+              "surface-container-lowest": "#ffffff",
+              tertiary: "#000000",
+              "surface-container": "#e5eeff",
+              "inverse-surface": "#213145",
+              "secondary-fixed": "#dbe1ff",
+              "on-surface-variant": "#45464d",
+              "on-primary": "#ffffff",
+              "surface-variant": "#d3e4fe",
+              "primary-container": "#131b2e",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              lg: "24px",
+              sm: "8px",
+              "container-max": "1440px",
+              "margin-desktop": "32px",
+              unit: "4px",
+              "margin-mobile": "16px",
+              md: "16px",
+              gutter: "24px",
+              xl: "48px",
+              xs: "4px",
+            },
+            fontFamily: {
+              code: ["courierPrime"],
+              "label-md": ["Inter"],
+              "headline-lg": ['"Source Serif 4"'],
+              "headline-md": ['"Source Serif 4"'],
+              "title-lg": ["Inter"],
+              "body-lg": ['"Source Serif 4"'],
+              "body-sm": ["Inter"],
+              "headline-display": ['"Source Serif 4"'],
+              "body-md": ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col"
+  >
+    <!-- TopNavBar: Execution of Shared Component JSON -->
+    <header
+      class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline flat no shadows"
+    >
+      <div class="flex items-center gap-xl">
+        <span
+          class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface"
+          >LexisPilot AI</span
+        >
+        <nav class="hidden md:flex gap-md items-center">
+          <a
+            class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary dark:border-secondary-fixed-dim pb-1 transition-colors cursor-pointer active:opacity-80"
+            href="#"
+            >Analysis</a
+          >
+          <a
+            class="text-on-surface-variant dark:text-outline-variant font-label-md hover:text-secondary-container dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80"
+            href="#"
+            >Organization</a
+          >
+          <a
+            class="text-on-surface-variant dark:text-outline-variant font-label-md hover:text-secondary-container dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80"
+            href="#"
+            >Drafting</a
+          >
+          <a
+            class="text-on-surface-variant dark:text-outline-variant font-label-md hover:text-secondary-container dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80"
+            href="#"
+            >Review</a
+          >
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <div class="relative group">
+          <span
+            class="material-symbols-outlined text-on-surface-variant cursor-pointer"
+            >notifications</span
+          >
+          <span
+            class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"
+          ></span>
+        </div>
+        <span
+          class="material-symbols-outlined text-on-surface-variant cursor-pointer"
+          >settings</span
+        >
+        <button
+          class="bg-primary text-on-primary px-md py-xs rounded-lg font-label-md hover:opacity-90 transition-opacity"
+        >
+          Export Script
+        </button>
+        <div
+          class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant"
+        >
+          <img
+            class="w-full h-full object-cover"
+            data-alt="A professional headshot of a high-end corporate attorney with a neutral expression, wearing a tailored navy suit. The lighting is crisp and academic, set against a blurred background of a modern law library with leather-bound books and glass partitions, maintaining a bright and authoritative aesthetic."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD7TUAbqxiaOsLWKfpf6TlQiNQWI-2kM5hqAotqe9Br1EWlnPnlyP9hxQCfyzBTdHCWPcDFTIIzW34Y1C2t2EHeUcE04GZFCMio3rru-weFh-CGcpVKizDxssC_p_gL0rgRZxJb-MTYX0z0y-pqB0T0H-AbkFd0iHIRewNHNhZlwk3GwaWdqKB790jUWWtCUGDCgg8zpbJElsb7NAOkAu9Z08b9HroxDPsThh4swF6c6mTgeL3ueoo_Jt0UEm-7zIDraZRn2fyQFQ"
+          />
+        </div>
+      </div>
+    </header>
+    <div class="flex flex-1 overflow-hidden">
+      <!-- SideNavBar: Execution of Shared Component JSON -->
+      <aside
+        class="flex flex-col h-full py-md px-sm border-r bg-surface-container-low dark:bg-surface-container-lowest docked left-0 h-screen w-64 border-outline-variant dark:border-outline"
+      >
+        <div class="px-md mb-lg">
+          <div class="flex items-center gap-sm">
+            <div
+              class="w-6 h-6 bg-secondary flex items-center justify-center rounded"
+            >
+              <span
+                class="material-symbols-outlined text-on-secondary text-sm"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >gavel</span
+              >
+            </div>
+            <div>
+              <div class="font-title-lg text-title-lg text-on-surface">
+                LexisPilot
+              </div>
+              <div
+                class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold"
+              >
+                Modern Legal Tech
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+  <a
+    href="/"
+    class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg cursor-pointer scale-95 active:scale-90 duration-150"
+  >
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="font-label-md text-label-md">Dashboard</span>
+  </a>
+
+  <a
+    href="#"
+    class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg cursor-pointer scale-95 active:scale-90 duration-150"
+  >
+    <span class="material-symbols-outlined">folder_open</span>
+    <span class="font-label-md text-label-md">Cases</span>
+  </a>
+
+  <a
+    href="/case_material_analysis.html"
+    class="flex items-center gap-md px-md py-sm bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold cursor-pointer scale-95 active:scale-90 duration-150"
+  >
+    <span class="material-symbols-outlined">analytics</span>
+    <span class="font-label-md text-label-md">Issue Analysis</span>
+  </a>
+
+  <a
+    href="/deposition_script_workspace.html"
+    class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg cursor-pointer scale-95 active:scale-90 duration-150"
+  >
+    <span class="material-symbols-outlined">gavel</span>
+    <span class="font-label-md text-label-md">Script Workspace</span>
+  </a>
+
+  <a
+    href="/final_review_export.html"
+    class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg cursor-pointer scale-95 active:scale-90 duration-150"
+  >
+    <span class="material-symbols-outlined">fact_check</span>
+    <span class="font-label-md text-label-md">Final Review</span>
+  </a>
+</nav>
+        <button
+          class="mt-lg mx-md bg-secondary text-on-secondary py-sm px-md rounded-lg font-label-md flex items-center justify-center gap-sm hover:bg-opacity-90 transition-all active:scale-95"
+        >
+          <span class="material-symbols-outlined text-sm">add</span>
+          New Case Pilot
+        </button>
+        <div class="mt-auto border-t border-outline-variant pt-md space-y-1">
+          <div
+            class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all rounded-lg cursor-pointer"
+          >
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-label-md text-label-md">AI Feedback</span>
+          </div>
+          <div
+            class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-all rounded-lg cursor-pointer"
+          >
+            <span class="material-symbols-outlined">help_outline</span>
+            <span class="font-label-md text-label-md">Support</span>
+          </div>
+        </div>
+      </aside>
+      <!-- Main Content Area -->
+      <main class="flex-1 flex flex-col min-w-0">
+        <!-- Header section for main area -->
+        <div
+          class="p-lg border-b border-outline-variant flex justify-between items-end bg-surface-container-lowest"
+        >
+          <div>
+            <div
+              class="flex items-center gap-sm text-secondary font-label-md mb-xs"
+            >
+              <span class="material-symbols-outlined text-sm">gavel</span>
+              CASE ID: #CIV-2024-8842
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">
+              Analysis: Anderson vs. Spectra Global
+            </h1>
+            <p class="text-on-surface-variant font-body-md mt-xs max-w-2xl">
+              AI-extracted insights from pleadings, expert witness testimony,
+              and document discovery. Review key claims and flag items for the
+              upcoming deposition script.
+            </p>
+          </div>
+          <div class="flex gap-sm">
+            <button
+              class="border border-outline px-md py-sm rounded-lg font-label-md hover:bg-surface-container-low transition-colors"
+            >
+              Re-scan Material
+            </button>
+            <button
+              class="bg-primary text-on-primary px-md py-sm rounded-lg font-label-md flex items-center gap-sm"
+            >
+              <span class="material-symbols-outlined text-sm">download</span>
+              Export Report
+            </button>
+          </div>
+        </div>
+        <!-- Dashboard Layout (Bento Grid Style) -->
+        <div class="p-lg flex-1 overflow-y-auto custom-scrollbar bg-slate-50">
+          <div class="grid grid-cols-12 gap-lg h-full">
+            <!-- LEFT COLUMN: DOCUMENT NAVIGATION -->
+            <div class="col-span-12 lg:col-span-3 flex flex-col gap-md">
+              <div
+                class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md"
+              >
+                <h3
+                  class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-md"
+                >
+                  Source Materials
+                </h3>
+                <div class="space-y-sm">
+                  <!-- Group: Pleadings -->
+                  <div>
+                    <button
+                      class="w-full flex items-center justify-between text-on-surface font-bold font-label-md py-xs"
+                    >
+                      Pleadings (4)
+                      <span class="material-symbols-outlined text-sm"
+                        >keyboard_arrow_down</span
+                      >
+                    </button>
+                    <div
+                      class="ml-sm pl-sm border-l-2 border-outline-variant space-y-1 mt-1"
+                    >
+                      <div
+                        class="flex items-center gap-sm p-sm bg-secondary-container/10 text-secondary rounded-lg cursor-pointer"
+                      >
+                        <span class="material-symbols-outlined text-md"
+                          >description</span
+                        >
+                        <span class="text-xs truncate"
+                          >First_Amended_Complaint.pdf</span
+                        >
+                      </div>
+                      <div
+                        class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer"
+                      >
+                        <span class="material-symbols-outlined text-md"
+                          >description</span
+                        >
+                        <span class="text-xs truncate"
+                          >Answer_and_Defenses.pdf</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Group: Exhibits -->
+                  <div class="mt-md">
+                    <button
+                      class="w-full flex items-center justify-between text-on-surface-variant font-label-md py-xs opacity-70"
+                    >
+                      Exhibits (12)
+                      <span class="material-symbols-outlined text-sm"
+                        >keyboard_arrow_right</span
+                      >
+                    </button>
+                  </div>
+                  <!-- Group: Discovery -->
+                  <div class="mt-xs">
+                    <button
+                      class="w-full flex items-center justify-between text-on-surface-variant font-label-md py-xs opacity-70"
+                    >
+                      Discovery Requests (8)
+                      <span class="material-symbols-outlined text-sm"
+                        >keyboard_arrow_right</span
+                      >
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- AI Confidence Meter -->
+              <div
+                class="bg-inverse-surface text-inverse-on-surface rounded-xl p-md"
+              >
+                <div class="flex justify-between items-center mb-sm">
+                  <span
+                    class="text-xs font-bold uppercase tracking-tighter text-outline-variant"
+                    >AI Extraction Confidence</span
+                  >
+                  <span
+                    class="bg-primary text-[10px] px-1.5 py-0.5 rounded text-white"
+                    >94%</span
+                  >
+                </div>
+                <div
+                  class="w-full h-1.5 bg-on-surface-variant/30 rounded-full overflow-hidden"
+                >
+                  <div class="h-full bg-secondary-fixed w-[94%]"></div>
+                </div>
+                <p class="text-[10px] mt-sm leading-relaxed opacity-70">
+                  Model trained on federal civil procedure. Certain
+                  interrogatory answers flagged for manual review due to
+                  ambiguous phrasing.
+                </p>
+              </div>
+            </div>
+            <!-- MAIN AREA: EXTRACTIONS -->
+            <div class="col-span-12 lg:col-span-9 flex flex-col gap-lg">
+              <!-- TAB SELECTOR -->
+              <div class="flex border-b border-outline-variant overflow-x-auto">
+                <button
+                  class="px-md py-sm text-secondary border-b-2 border-secondary font-bold font-label-md whitespace-nowrap"
+                >
+                  Key Claims (6)
+                </button>
+                <button
+                  class="px-md py-sm text-on-surface-variant hover:bg-surface-container-low font-label-md whitespace-nowrap"
+                >
+                  Disputed Facts (18)
+                </button>
+                <button
+                  class="px-md py-sm text-on-surface-variant hover:bg-surface-container-low font-label-md whitespace-nowrap"
+                >
+                  Legal Issues (4)
+                </button>
+                <button
+                  class="px-md py-sm text-on-surface-variant hover:bg-surface-container-low font-label-md whitespace-nowrap"
+                >
+                  Statutory References
+                </button>
+              </div>
+              <!-- CONTENT LIST -->
+              <div class="grid grid-cols-1 gap-md">
+                <!-- ITEM 1: Key Claim -->
+                <div
+                  class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow"
+                >
+                  <div class="p-lg flex gap-lg">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-sm mb-sm">
+                        <span
+                          class="bg-secondary-container/20 text-secondary text-[10px] font-bold px-sm py-xs rounded uppercase tracking-widest"
+                          >Breach of Contract</span
+                        >
+                        <span class="text-outline text-xs"
+                          >• Cited in Amended Complaint ¶ 42</span
+                        >
+                      </div>
+                      <h4
+                        class="font-title-lg text-title-lg text-on-surface mb-sm"
+                      >
+                        Failure to Deliver Source Code Escrow
+                      </h4>
+                      <p
+                        class="text-body-md text-on-surface-variant leading-relaxed"
+                      >
+                        Defendant failed to deposit the proprietary 'Vortex-9'
+                        source code into the agreed-upon escrow account by the
+                        deadline of March 12, 2023. This constitutes a material
+                        breach under Section 4.2 of the Master Service
+                        Agreement.
+                      </p>
+                      <div class="mt-md flex flex-wrap gap-xs">
+                        <span
+                          class="bg-slate-50 border border-slate-200 text-on-surface-variant text-[10px] px-sm py-xs rounded-full flex items-center gap-xs"
+                        >
+                          <span class="material-symbols-outlined text-[12px]"
+                            >link</span
+                          >
+                          Ex. A-12
+                        </span>
+                        <span
+                          class="bg-slate-50 border border-slate-200 text-on-surface-variant text-[10px] px-sm py-xs rounded-full flex items-center gap-xs"
+                        >
+                          <span class="material-symbols-outlined text-[12px]"
+                            >person</span
+                          >
+                          Mark Sterling
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="w-48 border-l border-outline-variant pl-lg flex flex-col justify-center gap-md"
+                    >
+                      <div class="flex items-center justify-between">
+                        <label
+                          class="font-label-md text-[11px] text-on-surface-variant"
+                          >Include in Deposition</label
+                        >
+                        <div
+                          class="relative inline-block w-8 h-4 align-middle select-none transition duration-200 ease-in"
+                        >
+                          <input
+                            checked=""
+                            class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 border-secondary appearance-none cursor-pointer right-0"
+                            id="toggle-1"
+                            name="toggle"
+                            type="checkbox"
+                          />
+                          <label
+                            class="toggle-label block overflow-hidden h-4 rounded-full bg-secondary-container cursor-pointer"
+                            for="toggle-1"
+                          ></label>
+                        </div>
+                      </div>
+                      <button
+                        class="w-full text-[11px] font-bold text-secondary text-left flex items-center gap-sm"
+                      >
+                        <span class="material-symbols-outlined text-sm"
+                          >chat_bubble</span
+                        >
+                        Draft Question
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- ITEM 2: Key Claim -->
+                <div
+                  class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow"
+                >
+                  <div class="p-lg flex gap-lg">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-sm mb-sm">
+                        <span
+                          class="bg-secondary-container/20 text-secondary text-[10px] font-bold px-sm py-xs rounded uppercase tracking-widest"
+                          >Tortious Interference</span
+                        >
+                        <span class="text-outline text-xs"
+                          >• Cited in Interrogatory No. 14</span
+                        >
+                      </div>
+                      <h4
+                        class="font-title-lg text-title-lg text-on-surface mb-sm"
+                      >
+                        Inducement of Key Personnel Departure
+                      </h4>
+                      <p
+                        class="text-body-md text-on-surface-variant leading-relaxed"
+                      >
+                        Plaintiff alleges that Spectra Global recruiters
+                        contacted three senior engineers while they were still
+                        under active non-solicitation agreements, providing
+                        'signing bonuses' specifically to bypass the notice
+                        period.
+                      </p>
+                      <div class="mt-md flex flex-wrap gap-xs">
+                        <span
+                          class="bg-slate-50 border border-slate-200 text-on-surface-variant text-[10px] px-sm py-xs rounded-full flex items-center gap-xs"
+                        >
+                          <span class="material-symbols-outlined text-[12px]"
+                            >description</span
+                          >
+                          Recruiter_Email_Log.msg
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="w-48 border-l border-outline-variant pl-lg flex flex-col justify-center gap-md"
+                    >
+                      <div class="flex items-center justify-between">
+                        <label
+                          class="font-label-md text-[11px] text-on-surface-variant"
+                          >Include in Deposition</label
+                        >
+                        <div
+                          class="relative inline-block w-8 h-4 align-middle select-none transition duration-200 ease-in"
+                        >
+                          <input
+                            class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 border-slate-300 appearance-none cursor-pointer left-0"
+                            id="toggle-2"
+                            name="toggle"
+                            type="checkbox"
+                          />
+                          <label
+                            class="toggle-label block overflow-hidden h-4 rounded-full bg-slate-200 cursor-pointer"
+                            for="toggle-2"
+                          ></label>
+                        </div>
+                      </div>
+                      <button
+                        class="w-full text-[11px] font-bold text-secondary text-left flex items-center gap-sm"
+                      >
+                        <span class="material-symbols-outlined text-sm"
+                          >chat_bubble</span
+                        >
+                        Draft Question
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- ITEM 3: Key Claim -->
+                <div
+                  class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow"
+                >
+                  <div class="p-lg flex gap-lg">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-sm mb-sm">
+                        <span
+                          class="bg-secondary-container/20 text-secondary text-[10px] font-bold px-sm py-xs rounded uppercase tracking-widest"
+                          >Fraudulent Misrepresentation</span
+                        >
+                        <span class="text-outline text-xs"
+                          >• Cited in Answer ¶ 112 (Denial)</span
+                        >
+                      </div>
+                      <h4
+                        class="font-title-lg text-title-lg text-on-surface mb-sm"
+                      >
+                        Revenue Projection Discrepancy
+                      </h4>
+                      <p
+                        class="text-body-md text-on-surface-variant leading-relaxed"
+                      >
+                        The Q4 forecast presented to the board on Jan 10th
+                        showed $45M in "committed contracts." Subsequent audit
+                        suggests only $12M had been signed by that date.
+                      </p>
+                      <div class="mt-md flex flex-wrap gap-xs">
+                        <span
+                          class="bg-slate-50 border border-slate-200 text-on-surface-variant text-[10px] px-sm py-xs rounded-full flex items-center gap-xs"
+                        >
+                          <span class="material-symbols-outlined text-[12px]"
+                            >bar_chart</span
+                          >
+                          Board_Deck_Jan10.pptx
+                        </span>
+                        <span
+                          class="bg-slate-50 border border-slate-200 text-on-surface-variant text-[10px] px-sm py-xs rounded-full flex items-center gap-xs"
+                        >
+                          <span class="material-symbols-outlined text-[12px]"
+                            >warning</span
+                          >
+                          High Priority
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="w-48 border-l border-outline-variant pl-lg flex flex-col justify-center gap-md"
+                    >
+                      <div class="flex items-center justify-between">
+                        <label
+                          class="font-label-md text-[11px] text-on-surface-variant"
+                          >Include in Deposition</label
+                        >
+                        <div
+                          class="relative inline-block w-8 h-4 align-middle select-none transition duration-200 ease-in"
+                        >
+                          <input
+                            checked=""
+                            class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 border-secondary appearance-none cursor-pointer right-0"
+                            id="toggle-3"
+                            name="toggle"
+                            type="checkbox"
+                          />
+                          <label
+                            class="toggle-label block overflow-hidden h-4 rounded-full bg-secondary-container cursor-pointer"
+                            for="toggle-3"
+                          ></label>
+                        </div>
+                      </div>
+                      <button
+                        class="w-full text-[11px] font-bold text-secondary text-left flex items-center gap-sm"
+                      >
+                        <span class="material-symbols-outlined text-sm"
+                          >chat_bubble</span
+                        >
+                        Draft Question
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Footer Analysis Stats -->
+        <div
+          class="bg-surface-container border-t border-outline-variant p-md flex items-center justify-between text-xs text-on-surface-variant"
+        >
+          <div class="flex gap-lg">
+            <span class="flex items-center gap-sm"
+              ><span class="w-2 h-2 rounded-full bg-secondary"></span> 6 Key
+              Claims Extracted</span
+            >
+            <span class="flex items-center gap-sm"
+              ><span class="w-2 h-2 rounded-full bg-warning"></span> 18
+              Potential Contradictions</span
+            >
+            <span class="flex items-center gap-sm"
+              ><span class="w-2 h-2 rounded-full bg-slate-400"></span> 24
+              Documents Indexed</span
+            >
+          </div>
+          <div class="flex items-center gap-md">
+            <span>Engine: Lexis-Llama-70b-v4</span>
+            <span class="opacity-40">|</span>
+            <span class="flex items-center gap-xs"
+              ><span class="material-symbols-outlined text-sm"
+                >verified_user</span
+              >
+              Legally Compliant & Encrypted</span
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Toggle Switch Style Logic -->
+    <style>
+      .toggle-checkbox:checked {
+        @apply: right-0 border-secondary;
+        right: 0;
+        border-color: #316bf3;
+      }
+      .toggle-checkbox:checked + .toggle-label {
+        @apply: bg-secondary-container;
+        background-color: #316bf3;
+      }
+      .toggle-checkbox {
+        transition: all 0.2s ease;
+      }
+    </style>
+    <script>
+      // Simple toggle interactivity simulator
+      document.querySelectorAll(".toggle-checkbox").forEach((toggle) => {
+        toggle.addEventListener("change", function () {
+          const label = this.nextElementSibling;
+          if (this.checked) {
+            this.style.right = "0";
+            this.style.left = "auto";
+            this.classList.replace("border-slate-300", "border-secondary");
+            label.classList.replace("bg-slate-200", "bg-secondary-container");
+          } else {
+            this.style.right = "auto";
+            this.style.left = "0";
+            this.classList.replace("border-secondary", "border-slate-300");
+            label.classList.replace("bg-secondary-container", "bg-slate-200");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

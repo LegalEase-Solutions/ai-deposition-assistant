@@ -1,0 +1,694 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LexisPilot AI | Deposition Script Workspace</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Courier+Prime&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#bec6e0",
+              "on-surface": "#0b1c30",
+              "surface-tint": "#565e74",
+              "on-primary-fixed-variant": "#3f465c",
+              "primary-fixed": "#dae2fd",
+              "on-primary-container": "#7c839b",
+              "on-secondary-fixed-variant": "#003ea8",
+              "inverse-on-surface": "#eaf1ff",
+              "primary-fixed-dim": "#bec6e0",
+              "on-tertiary-fixed-variant": "#594410",
+              "secondary-container": "#316bf3",
+              surface: "#f8f9ff",
+              "on-background": "#0b1c30",
+              "tertiary-fixed": "#ffdf9d",
+              "on-primary-fixed": "#131b2e",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#b4c5ff",
+              error: "#ba1a1a",
+              "surface-container-low": "#eff4ff",
+              primary: "#000000",
+              "surface-container-high": "#dce9ff",
+              secondary: "#0051d5",
+              "on-tertiary-fixed": "#251a00",
+              "on-secondary-fixed": "#00174b",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#e2c383",
+              "on-tertiary-container": "#9b8047",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#f8f9ff",
+              "surface-container-highest": "#d3e4fe",
+              "tertiary-container": "#251a00",
+              "surface-dim": "#cbdbf5",
+              "error-container": "#ffdad6",
+              outline: "#76777d",
+              background: "#f8f9ff",
+              "on-secondary-container": "#fefcff",
+              "outline-variant": "#c6c6cd",
+              "surface-container-lowest": "#ffffff",
+              tertiary: "#000000",
+              "surface-container": "#e5eeff",
+              "inverse-surface": "#213145",
+              "secondary-fixed": "#dbe1ff",
+              "on-surface-variant": "#45464d",
+              "on-primary": "#ffffff",
+              "surface-variant": "#d3e4fe",
+              "primary-container": "#131b2e",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              lg: "24px",
+              sm: "8px",
+              "container-max": "1440px",
+              "margin-desktop": "32px",
+              unit: "4px",
+              "margin-mobile": "16px",
+              md: "16px",
+              gutter: "24px",
+              xl: "48px",
+              xs: "4px",
+            },
+            fontFamily: {
+              code: ["courierPrime"],
+              "label-md": ["Inter"],
+              "headline-lg": ['"Source Serif 4"'],
+              "headline-md": ['"Source Serif 4"'],
+              "title-lg": ["Inter"],
+              "body-lg": ['"Source Serif 4"'],
+              "body-sm": ["Inter"],
+              "headline-display": ['"Source Serif 4"'],
+              "body-md": ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #f8f9ff;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .sidebar-item-active {
+        background-color: #316bf3 !important;
+        color: white !important;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .drag-handle {
+        cursor: grab;
+      }
+      .drag-handle:active {
+        cursor: grabbing;
+      }
+      .strategy-flag {
+        border-left: 4px solid #ba1a1a;
+      }
+      .source-highlight {
+        background-color: rgba(49, 107, 243, 0.1);
+        border-left: 2px solid #316bf3;
+      }
+    </style>
+  </head>
+  <body class="font-body-md text-on-surface overflow-hidden h-screen flex">
+    <!-- SideNavBar (Shared Component) -->
+    <aside
+      class="flex flex-col h-full py-md px-sm border-r bg-surface-container-low dark:bg-surface-container-lowest border-outline-variant dark:border-outline w-64 shrink-0 hidden md:flex"
+    >
+      <div class="mb-xl px-sm">
+        <h1
+          class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface"
+        >
+          LexisPilot AI
+        </h1>
+        <p class="font-label-md text-label-md text-on-surface-variant">
+          Modern Legal Tech
+        </p>
+      </div>
+      <button
+        class="mb-lg mx-sm py-md px-lg bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-sm transition-transform scale-95 active:scale-90 duration-150"
+      >
+        <span class="material-symbols-outlined" data-icon="add">add</span>
+        New Case Pilot
+      </button>
+      <nav class="flex-1 space-y-xs overflow-y-auto custom-scrollbar">
+        <a
+          class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg"
+          href="/"
+        >
+          <span class="material-symbols-outlined" data-icon="dashboard"
+            >dashboard</span
+          >
+          <span class="font-label-md text-label-md">Dashboard</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="folder_open"
+            >folder_open</span
+          >
+          <span class="font-label-md text-label-md">Cases</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg"
+          href="/case_material_analysis.html"
+        >
+          <span class="material-symbols-outlined" data-icon="analytics"
+            >analytics</span
+          >
+          <span class="font-label-md text-label-md">Issue Analysis</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold"
+          href="/deposition_script_workspace.html"
+        >
+          <span
+            class="material-symbols-outlined"
+            data-icon="gavel"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >gavel</span
+          >
+          <span class="font-label-md text-label-md">Script Workspace</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg"
+          href="/final_review_export.html"
+        >
+          <span class="material-symbols-outlined" data-icon="fact_check"
+            >fact_check</span
+          >
+          <span class="font-label-md text-label-md">Final Review</span>
+        </a>
+      </nav>
+      <div class="mt-auto border-t border-outline-variant pt-md">
+        <a
+          class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="psychology"
+            >psychology</span
+          >
+          <span class="font-label-md text-label-md">AI Feedback</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-lg"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="help_outline"
+            >help_outline</span
+          >
+          <span class="font-label-md text-label-md">Support</span>
+        </a>
+      </div>
+    </aside>
+    <!-- Main Workspace Content -->
+    <div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+      <!-- TopNavBar (Shared Component) -->
+      <header
+        class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline"
+      >
+        <div class="flex items-center gap-xl">
+          <div class="relative w-64">
+            <span
+              class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline"
+              data-icon="search"
+              >search</span
+            >
+            <input
+              class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-secondary text-body-sm"
+              placeholder="Search workspace..."
+              type="text"
+            />
+          </div>
+          <nav class="hidden lg:flex gap-lg">
+            <a
+              class="text-on-surface-variant dark:text-outline-variant font-label-md hover:text-secondary-container transition-colors"
+              href="#"
+              >Analysis</a
+            >
+            <a
+              class="text-on-surface-variant dark:text-outline-variant font-label-md hover:text-secondary-container transition-colors"
+              href="#"
+              >Organization</a
+            >
+            <a
+              class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary dark:border-secondary-fixed-dim pb-1"
+              href="#"
+              >Drafting</a
+            >
+            <a
+              class="text-on-surface-variant dark:text-outline-variant font-label-md hover:text-secondary-container transition-colors"
+              href="#"
+              >Review</a
+            >
+          </nav>
+        </div>
+        <div class="flex items-center gap-md">
+          <span
+            class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80 transition-opacity"
+            data-icon="notifications"
+            >notifications</span
+          >
+          <span
+            class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80 transition-opacity"
+            data-icon="settings"
+            >settings</span
+          >
+          <div class="h-8 w-px bg-outline-variant mx-2"></div>
+          <button
+            class="bg-primary text-on-primary px-lg py-2 rounded-xl font-label-md transition-colors hover:bg-secondary"
+          >
+            Export Script
+          </button>
+          <div
+            class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden"
+          >
+            <img
+              class="w-full h-full object-cover"
+              data-alt="A professional legal portrait of a mid-40s attorney with silver-streaked dark hair, wearing a sharp navy blue suit and a crisp white shirt. The background is a soft-focus law library with mahogany shelves and leather-bound books. The lighting is flattering, studio-quality, emphasizing authority and competence in a high-end corporate setting."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnqfYTKOYMn6aQNYfeZitov66XMN8lm17YitSm3JlJxVw1nqQkSBDaB0nim9L4YbdInMzT5XKEoUWh7ULLBtQ1KGzDnjqamapSVLEIbpPVmrDUbysveQ6q-Bl5fiqKKCbm6pD8-ARADhnHTphEqAtIPBb9Z-SE-npewS2MPssIVClTv83GNu2FFfEiT_-OeXNdF6_0IOxKRifrH8ehefH17kpxGeWlUcVXz73VFPJFk8K1WziZVDJ4xc33zR-mQeg1BZBeTNpZf5o"
+            />
+          </div>
+        </div>
+      </header>
+      <!-- Script Workspace -->
+      <main class="flex-1 flex overflow-hidden">
+        <!-- Left Pane: AI Script -->
+        <section
+          class="w-1/2 flex flex-col border-r border-outline-variant bg-white"
+        >
+          <div
+            class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest"
+          >
+            <div>
+              <h2 class="font-headline-md text-headline-md">
+                Deposition Script
+              </h2>
+              <p class="text-body-sm text-on-surface-variant">
+                Matter: Doe v. Global Logistics Corp
+              </p>
+            </div>
+            <div class="flex gap-sm">
+              <button
+                class="p-2 hover:bg-surface-container-high rounded-lg text-secondary"
+              >
+                <span class="material-symbols-outlined" data-icon="auto_fix"
+                  >auto_fix</span
+                >
+              </button>
+              <button
+                class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined" data-icon="history"
+                  >history</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="flex-1 overflow-y-auto p-lg space-y-xl custom-scrollbar">
+            <!-- Topic Section: Background -->
+            <div>
+              <div
+                class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-2"
+              >
+                <span
+                  class="material-symbols-outlined text-outline"
+                  data-icon="person"
+                  >person</span
+                >
+                <h3 class="font-title-lg text-title-lg">
+                  01. Background &amp; Qualifications
+                </h3>
+              </div>
+              <div class="space-y-lg">
+                <div
+                  class="group relative bg-surface-container-lowest p-md border border-outline-variant rounded-xl hover:shadow-sm transition-shadow"
+                >
+                  <div class="flex items-start gap-md">
+                    <span
+                      class="material-symbols-outlined text-outline-variant drag-handle"
+                      data-icon="drag_indicator"
+                      >drag_indicator</span
+                    >
+                    <div class="flex-1">
+                      <div class="flex justify-between items-start mb-sm">
+                        <span
+                          class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider"
+                          >Base Question</span
+                        >
+                        <span
+                          class="material-symbols-outlined text-outline-variant text-sm"
+                          data-icon="edit"
+                          >edit</span
+                        >
+                      </div>
+                      <p class="font-body-lg text-body-lg mb-md">
+                        "Please state your full name and professional address
+                        for the record."
+                      </p>
+                      <div
+                        class="bg-surface-container-low p-sm rounded-lg border-l-2 border-secondary"
+                      >
+                        <p
+                          class="font-label-md text-label-md text-secondary mb-1"
+                        >
+                          AI Prompt Strategy
+                        </p>
+                        <p class="text-body-sm italic">
+                          Establish foundation. Note if the witness hesitates on
+                          official address.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="group relative bg-surface-container-lowest p-md border border-outline-variant rounded-xl strategy-flag"
+                >
+                  <div class="flex items-start gap-md">
+                    <span
+                      class="material-symbols-outlined text-outline-variant drag-handle"
+                      data-icon="drag_indicator"
+                      >drag_indicator</span
+                    >
+                    <div class="flex-1">
+                      <div class="flex justify-between items-start mb-sm">
+                        <span
+                          class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider"
+                          >Manual Input Required</span
+                        >
+                        <span
+                          class="material-symbols-outlined text-error text-sm"
+                          data-icon="priority_high"
+                          >priority_high</span
+                        >
+                      </div>
+                      <p
+                        class="font-body-lg text-body-lg mb-md italic text-outline"
+                      >
+                        Enter specific query regarding Exhibit 4-B conflict
+                        here...
+                      </p>
+                      <div class="bg-error-container/20 p-sm rounded-lg">
+                        <p class="text-body-sm text-on-error-container">
+                          Attorney: Needs verification against Jones testimony
+                          (Page 45).
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Topic Section: Specific Incidents -->
+            <div>
+              <div
+                class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-2"
+              >
+                <span
+                  class="material-symbols-outlined text-outline"
+                  data-icon="event_note"
+                  >event_note</span
+                >
+                <h3 class="font-title-lg text-title-lg">
+                  02. Incident at Warehouse 4 (April 12)
+                </h3>
+              </div>
+              <div class="space-y-lg">
+                <div
+                  class="group bg-surface-container-lowest p-md border border-outline-variant rounded-xl source-highlight"
+                >
+                  <div class="flex items-start gap-md">
+                    <span
+                      class="material-symbols-outlined text-outline-variant drag-handle"
+                      data-icon="drag_indicator"
+                      >drag_indicator</span
+                    >
+                    <div class="flex-1">
+                      <div class="flex justify-between items-start mb-sm">
+                        <span
+                          class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider"
+                          >Fact Review</span
+                        >
+                        <div class="flex gap-2">
+                          <span
+                            class="material-symbols-outlined text-secondary text-sm"
+                            data-icon="link"
+                            title="Linked to Source"
+                            >link</span
+                          >
+                        </div>
+                      </div>
+                      <p class="font-body-lg text-body-lg mb-md">
+                        "At approximately 2:15 PM, you were present on the
+                        loading dock, correct?"
+                      </p>
+                      <div class="space-y-2">
+                        <div class="flex items-center gap-2 group/follow">
+                          <span
+                            class="material-symbols-outlined text-outline-variant rotate-90"
+                            data-icon="subdirectory_arrow_right"
+                            >subdirectory_arrow_right</span
+                          >
+                          <span
+                            class="text-body-sm text-on-surface-variant italic"
+                            >If "No": Follow up with security badge log entry
+                            #882.</span
+                          >
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <span
+                            class="material-symbols-outlined text-outline-variant rotate-90"
+                            data-icon="subdirectory_arrow_right"
+                            >subdirectory_arrow_right</span
+                          >
+                          <span
+                            class="text-body-sm text-on-surface-variant italic"
+                            >If "Yes": Who else was present within a 10-foot
+                            radius?</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Right Pane: Source Reference Viewer -->
+        <section class="flex-1 flex flex-col bg-slate-50 relative">
+          <!-- Header Toolbar -->
+          <div
+            class="p-md border-b border-outline-variant flex justify-between items-center bg-white shadow-sm"
+          >
+            <div class="flex items-center gap-md">
+              <span
+                class="material-symbols-outlined text-outline"
+                data-icon="description"
+                >description</span
+              >
+              <div>
+                <p class="font-label-md text-label-md font-bold">
+                  Exhibit 04-C: Security Logs
+                </p>
+                <p class="text-[10px] text-on-surface-variant">
+                  Page 14 of 56 • Uploaded 10/22/2023
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-sm">
+              <button
+                class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined" data-icon="zoom_in"
+                  >zoom_in</span
+                >
+              </button>
+              <button
+                class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  data-icon="file_download"
+                  >file_download</span
+                >
+              </button>
+              <button
+                class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined" data-icon="more_vert"
+                  >more_vert</span
+                >
+              </button>
+            </div>
+          </div>
+          <!-- Document Content -->
+          <div
+            class="flex-1 overflow-y-auto p-xl custom-scrollbar flex justify-center"
+          >
+            <div
+              class="w-[720px] bg-white shadow-lg border border-slate-200 p-margin-desktop min-h-full font-body-md relative"
+            >
+              <!-- Watermark Overlay -->
+              <div
+                class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.03] select-none"
+              >
+                <span class="font-headline-display text-[120px] -rotate-45"
+                  >CONFIDENTIAL</span
+                >
+              </div>
+              <div class="flex justify-between items-start mb-xl">
+                <div class="font-code text-code uppercase">
+                  INTERNAL REVENUE OFFICE
+                </div>
+                <div class="text-right">
+                  <p class="font-label-md text-label-md">CASE NO: 23-CV-9912</p>
+                  <p class="font-label-md text-label-md">EXHIBIT: 04-C</p>
+                </div>
+              </div>
+              <h4 class="text-center font-bold underline mb-lg">
+                SECURITY LOG - WAREHOUSE 4
+              </h4>
+              <div class="space-y-md font-code text-code">
+                <div class="flex gap-lg border-b border-slate-100 pb-2">
+                  <span class="w-20 font-bold">14:02</span>
+                  <span
+                    >Security Badge #4122 (M. Rivera) checked into Bay 4.</span
+                  >
+                </div>
+                <div class="flex gap-lg border-b border-slate-100 pb-2">
+                  <span class="w-20 font-bold">14:08</span>
+                  <span
+                    >External Carrier "DirectShip" vehicle #92 arrived at Bay
+                    4.</span
+                  >
+                </div>
+                <div
+                  class="flex gap-lg border-b border-slate-100 pb-2 bg-yellow-50 ring-1 ring-yellow-200 rounded p-1"
+                >
+                  <span class="w-20 font-bold">14:15</span>
+                  <span
+                    >Entry log recorded for Witness: James Sterling. Manual
+                    override activated at South Gate.</span
+                  >
+                  <div class="ml-auto flex items-center gap-1 text-secondary">
+                    <span
+                      class="material-symbols-outlined text-sm"
+                      data-icon="auto_awesome"
+                      >auto_awesome</span
+                    >
+                    <span class="text-[10px] font-bold">AI LINKED</span>
+                  </div>
+                </div>
+                <div class="flex gap-lg border-b border-slate-100 pb-2">
+                  <span class="w-20 font-bold">14:45</span>
+                  <span
+                    >Incident alarm triggered at Dock 4. M. Rivera reported
+                    minor injury.</span
+                  >
+                </div>
+              </div>
+              <div class="mt-xl text-body-sm text-slate-500 leading-relaxed">
+                <p class="mb-md">
+                  Notes: The manual override at 14:15 suggests the witness may
+                  have bypassed standard security protocols. This contradicts
+                  his earlier statement that he was "already on site" at noon.
+                  The timestamp precisely matches the incident lead-up.
+                </p>
+                <div
+                  class="p-md bg-slate-50 border border-slate-200 rounded-lg italic"
+                >
+                  "Witness claims he was in the breakroom during the 14:15
+                  period, but badge logs show him entering the warehouse floor
+                  precisely at that time."
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Footer Summary / Annotations -->
+          <div
+            class="h-12 bg-white border-t border-outline-variant flex items-center px-lg gap-xl"
+          >
+            <div class="flex items-center gap-sm">
+              <div class="w-2 h-2 rounded-full bg-secondary"></div>
+              <span class="text-body-sm font-bold">3 AI Citations Found</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <div class="w-2 h-2 rounded-full bg-error"></div>
+              <span class="text-body-sm font-bold">1 Conflict Flagged</span>
+            </div>
+            <div class="ml-auto flex gap-md">
+              <button
+                class="text-secondary text-body-sm font-bold flex items-center gap-1"
+              >
+                <span class="material-symbols-outlined text-sm" data-icon="chat"
+                  >chat</span
+                >
+                View Annotations
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <!-- Micro-interaction Scripts -->
+    <script>
+      document.querySelectorAll(".drag-handle").forEach((handle) => {
+        handle.addEventListener("mousedown", function () {
+          this.closest(".group").style.opacity = "0.5";
+        });
+        handle.addEventListener("mouseup", function () {
+          this.closest(".group").style.opacity = "1";
+        });
+      });
+
+      // Simulating tab switches or highlighting
+      document.querySelectorAll("nav a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (!link.classList.contains("bg-secondary-container")) {
+            // Logic for navigation would go here
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

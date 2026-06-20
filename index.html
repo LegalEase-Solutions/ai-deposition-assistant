@@ -1,0 +1,790 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LexisPilot AI - Legal Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Courier+Prime&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #e2e8f0;
+        border-radius: 10px;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#bec6e0",
+              "on-surface": "#0b1c30",
+              "surface-tint": "#565e74",
+              "on-primary-fixed-variant": "#3f465c",
+              "primary-fixed": "#dae2fd",
+              "on-primary-container": "#7c839b",
+              "on-secondary-fixed-variant": "#003ea8",
+              "inverse-on-surface": "#eaf1ff",
+              "primary-fixed-dim": "#bec6e0",
+              "on-tertiary-fixed-variant": "#594410",
+              "secondary-container": "#316bf3",
+              surface: "#f8f9ff",
+              "on-background": "#0b1c30",
+              "tertiary-fixed": "#ffdf9d",
+              "on-primary-fixed": "#131b2e",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#b4c5ff",
+              error: "#ba1a1a",
+              "surface-container-low": "#eff4ff",
+              primary: "#000000",
+              "surface-container-high": "#dce9ff",
+              secondary: "#0051d5",
+              "on-tertiary-fixed": "#251a00",
+              "on-secondary-fixed": "#00174b",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#e2c383",
+              "on-tertiary-container": "#9b8047",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#f8f9ff",
+              "surface-container-highest": "#d3e4fe",
+              "tertiary-container": "#251a00",
+              "surface-dim": "#cbdbf5",
+              "error-container": "#ffdad6",
+              outline: "#76777d",
+              background: "#f8f9ff",
+              "on-secondary-container": "#fefcff",
+              "outline-variant": "#c6c6cd",
+              "surface-container": "#e5eeff",
+              "inverse-surface": "#213145",
+              "secondary-fixed": "#dbe1ff",
+              "on-surface-variant": "#45464d",
+              "on-primary": "#ffffff",
+              "surface-variant": "#d3e4fe",
+              "primary-container": "#131b2e",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              lg: "24px",
+              sm: "8px",
+              "container-max": "1440px",
+              "margin-desktop": "32px",
+              unit: "4px",
+              "margin-mobile": "16px",
+              md: "16px",
+              gutter: "24px",
+              xl: "48px",
+              xs: "4px",
+            },
+            fontFamily: {
+              code: ["courierPrime"],
+              "label-md": ["Inter"],
+              "headline-lg": ['"Source Serif 4"'],
+              "headline-md": ['"Source Serif 4"'],
+              "headline-lg-mobile": ['"Source Serif 4"'],
+              "title-lg": ["Inter"],
+              "body-lg": ['"Source Serif 4"'],
+              "body-sm": ["Inter"],
+              "headline-display": ['"Source Serif 4"'],
+              "body-md": ["Inter"],
+            },
+            fontSize: {
+              code: ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "title-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-display": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface font-body-md text-on-surface">
+    <div class="flex h-screen overflow-hidden">
+      <!-- SideNavBar Component -->
+      <aside
+        class="hidden md:flex flex-col h-full py-md px-sm border-r bg-surface-container-low dark:bg-surface-container-lowest border-outline-variant dark:border-outline w-64 shrink-0 z-50"
+      >
+        <div class="flex items-center gap-3 px-2 mb-8">
+          <div
+            class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg shadow-sm"
+          >
+            <span class="material-symbols-outlined text-on-primary text-xl"
+              >gavel</span
+            >
+          </div>
+          <div>
+            <h1
+              class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface leading-tight"
+            >
+              LexisPilot AI
+            </h1>
+            <p
+              class="font-label-md text-label-md text-on-surface-variant opacity-70"
+            >
+              Modern Legal Tech
+            </p>
+          </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+          <!-- Dashboard Active -->
+          <a
+            class="flex items-center gap-3 px-3 py-2 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg font-bold transition-all scale-95 active:scale-90"
+            href="/"
+          >
+            <span class="material-symbols-outlined" data-icon="dashboard"
+              >dashboard</span
+            >
+            <span class="font-label-md text-label-md">Dashboard</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-all scale-95 active:scale-90"
+            href="#"
+          >
+            <span class="material-symbols-outlined" data-icon="folder_open"
+              >folder_open</span
+            >
+            <span class="font-label-md text-label-md">Cases</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-all scale-95 active:scale-90"
+            href="/case_material_analysis.html"
+          >
+            <span class="material-symbols-outlined" data-icon="analytics"
+              >analytics</span
+            >
+            <span class="font-label-md text-label-md">Issue Analysis</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-all scale-95 active:scale-90"
+            href="/deposition_script_workspace.html"
+          >
+            <span class="material-symbols-outlined" data-icon="gavel"
+              >gavel</span
+            >
+            <span class="font-label-md text-label-md">Script Workspace</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-all scale-95 active:scale-90"
+            href="/final_review_export.html"
+          >
+            <span class="material-symbols-outlined" data-icon="fact_check"
+              >fact_check</span
+            >
+            <span class="font-label-md text-label-md">Final Review</span>
+          </a>
+        </nav>
+        <div class="mt-auto space-y-4 pt-6 border-t border-outline-variant">
+          <button
+            class="w-full py-3 px-4 bg-primary text-on-primary font-bold rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-lg"
+          >
+            <span class="material-symbols-outlined" data-icon="add">add</span>
+            <span class="font-label-md text-label-md">New Case Pilot</span>
+          </button>
+          <div class="space-y-1">
+            <a
+              class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg font-label-md"
+              href="#"
+            >
+              <span class="material-symbols-outlined" data-icon="psychology"
+                >psychology</span
+              >
+              <span>AI Feedback</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg font-label-md"
+              href="#"
+            >
+              <span class="material-symbols-outlined" data-icon="help_outline"
+                >help_outline</span
+              >
+              <span>Support</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+      <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <!-- TopNavBar Component -->
+        <header
+          class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline shrink-0"
+        >
+          <div class="flex items-center gap-8">
+            <span
+              class="md:hidden material-symbols-outlined cursor-pointer text-on-surface"
+              >menu</span
+            >
+            <div
+              class="hidden lg:flex items-center bg-surface-container-low px-4 py-1.5 rounded-full border border-outline-variant"
+            >
+              <span class="material-symbols-outlined text-outline text-xl mr-2"
+                >search</span
+              >
+              <input
+                class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-on-surface-variant/50"
+                placeholder="Search cases, drafts, or scripts..."
+                type="text"
+              />
+            </div>
+          </div>
+          <div class="flex items-center gap-6">
+            <nav class="hidden md:flex items-center gap-6">
+              <a
+                class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary dark:border-secondary-fixed-dim pb-1 font-label-md text-label-md"
+                href="#"
+                >Analysis</a
+              >
+              <a
+                class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:text-secondary-container transition-colors"
+                href="#"
+                >Organization</a
+              >
+              <a
+                class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:text-secondary-container transition-colors"
+                href="#"
+                >Drafting</a
+              >
+              <a
+                class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:text-secondary-container transition-colors"
+                href="#"
+                >Review</a
+              >
+            </nav>
+            <div class="h-6 w-px bg-outline-variant"></div>
+            <div class="flex items-center gap-3">
+              <button
+                class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors"
+                data-icon="notifications"
+              >
+                notifications
+              </button>
+              <button
+                class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors"
+                data-icon="settings"
+              >
+                settings
+              </button>
+              <div
+                class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  data-alt="A professional portrait of a high-end attorney in a modern, sunlit office with minimalist decor. The lighting is soft and corporate, highlighting the professional attire. The background features blurred law books and architectural details, conveying a sense of authority and precision in a light-mode aesthetic."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkklFnnaZg5QR2VdmLIz8aKPd4oBOC-xya6S3LAvdUu-5NxxUVxq3cJVEdUGQQh0LqneYT9ikJpcMZfMyhvakVdD3wCH44TcjVQ3Yt2Pa8f8lmTyMXQcLmcVEF8MawooQSBvEVo5Yd2DV5zNRdLrqq_FpSypd-Dler0Nng8NtqxCrFjJ4C03ghOVQ2f2N4Cd9zbP1oS6WsH3i_t9Kt5IQGOJnqsqx3Z_iXUP5jptZ1TFH84i5f32V6hTZyZjKf5T216zJw_aicbjU"
+                />
+              </div>
+            </div>
+          </div>
+        </header>
+        <!-- Main Content Canvas -->
+        <main
+          class="flex-1 overflow-y-auto bg-slate-50 custom-scrollbar p-gutter md:p-margin-desktop"
+        >
+          <div class="max-w-[1440px] mx-auto">
+            <!-- Header Actions -->
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
+            >
+              <div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">
+                  Litigation Dashboard
+                </h2>
+                <p class="font-body-md text-on-surface-variant mt-1">
+                  Reviewing 12 active matters across 4 jurisdictions.
+                </p>
+              </div>
+              <button
+                class="bg-secondary text-on-secondary px-6 py-3 rounded-full font-bold flex items-center gap-2 shadow-md hover:brightness-95 transition-all"
+              >
+                <span class="material-symbols-outlined" data-icon="bolt"
+                  >bolt</span
+                >
+                New Deposition Pilot
+              </button>
+            </div>
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-12 gap-gutter">
+              <!-- Main: Active Cases & Status -->
+              <div class="col-span-12 lg:col-span-8 space-y-gutter">
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                  <div
+                    class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl"
+                  >
+                    <div class="flex justify-between items-start mb-4">
+                      <span
+                        class="material-symbols-outlined text-secondary bg-secondary-container/20 p-2 rounded-lg"
+                        >work</span
+                      >
+                      <span class="text-secondary font-bold text-headline-md"
+                        >12</span
+                      >
+                    </div>
+                    <p
+                      class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider"
+                    >
+                      Active Matters
+                    </p>
+                    <div class="mt-2 text-xs text-secondary font-semibold">
+                      +2 from last month
+                    </div>
+                  </div>
+                  <div
+                    class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl"
+                  >
+                    <div class="flex justify-between items-start mb-4">
+                      <span
+                        class="material-symbols-outlined text-tertiary-container bg-tertiary-fixed/30 p-2 rounded-lg"
+                        >description</span
+                      >
+                      <span
+                        class="text-on-tertiary-container font-bold text-headline-md"
+                        >48</span
+                      >
+                    </div>
+                    <p
+                      class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider"
+                    >
+                      Analysed Documents
+                    </p>
+                    <div class="mt-2 text-xs text-outline font-semibold">
+                      1.2 GB processed
+                    </div>
+                  </div>
+                  <div
+                    class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl"
+                  >
+                    <div class="flex justify-between items-start mb-4">
+                      <span
+                        class="material-symbols-outlined text-error bg-error-container/40 p-2 rounded-lg"
+                        >history_edu</span
+                      >
+                      <span
+                        class="text-on-error-container font-bold text-headline-md"
+                        >05</span
+                      >
+                    </div>
+                    <p
+                      class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider"
+                    >
+                      Pending Drafts
+                    </p>
+                    <div class="mt-2 text-xs text-error font-semibold">
+                      3 requiring review
+                    </div>
+                  </div>
+                </div>
+                <!-- Deposition Pilots List -->
+                <div
+                  class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden"
+                >
+                  <div
+                    class="px-6 py-4 border-b border-outline-variant flex justify-between items-center"
+                  >
+                    <h3 class="font-title-lg text-title-lg text-on-surface">
+                      Deposition Pilots
+                    </h3>
+                    <a
+                      class="text-secondary font-label-md text-label-md hover:underline"
+                      href="#"
+                      >View All Pilots</a
+                    >
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr
+                          class="bg-surface-container text-on-surface-variant"
+                        >
+                          <th class="px-6 py-3 font-label-md text-label-md">
+                            CASE ENTITY
+                          </th>
+                          <th class="px-6 py-3 font-label-md text-label-md">
+                            WITNESS
+                          </th>
+                          <th class="px-6 py-3 font-label-md text-label-md">
+                            STATUS
+                          </th>
+                          <th class="px-6 py-3 font-label-md text-label-md">
+                            AI PROGRESS
+                          </th>
+                          <th
+                            class="px-6 py-3 font-label-md text-label-md"
+                          ></th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-outline-variant">
+                        <tr class="hover:bg-slate-50 transition-colors group">
+                          <td class="px-6 py-4">
+                            <div class="font-bold text-on-surface">
+                              Anderson vs. Stellar Corp
+                            </div>
+                            <div class="text-xs text-on-surface-variant">
+                              CIV-2024-0982
+                            </div>
+                          </td>
+                          <td class="px-6 py-4 text-on-surface-variant">
+                            Robert Stellar (CEO)
+                          </td>
+                          <td class="px-6 py-4">
+                            <span
+                              class="px-2 py-1 bg-secondary-container/10 text-secondary border border-secondary/20 rounded text-[10px] font-bold uppercase tracking-tight"
+                              >Draft Ready</span
+                            >
+                          </td>
+                          <td class="px-6 py-4 w-48">
+                            <div class="flex items-center gap-2">
+                              <div
+                                class="flex-1 h-1.5 bg-outline-variant rounded-full overflow-hidden"
+                              >
+                                <div class="h-full bg-secondary w-[100%]"></div>
+                              </div>
+                              <span class="text-[10px] font-bold text-secondary"
+                                >100%</span
+                              >
+                            </div>
+                          </td>
+                          <td class="px-6 py-4 text-right">
+                            <button
+                              class="material-symbols-outlined text-outline-variant group-hover:text-secondary"
+                            >
+                              arrow_forward_ios
+                            </button>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors group">
+                          <td class="px-6 py-4">
+                            <div class="font-bold text-on-surface">
+                              Miller Patent Dispute
+                            </div>
+                            <div class="text-xs text-on-surface-variant">
+                              IPT-2023-4411
+                            </div>
+                          </td>
+                          <td class="px-6 py-4 text-on-surface-variant">
+                            Dr. Sarah Vance
+                          </td>
+                          <td class="px-6 py-4">
+                            <span
+                              class="px-2 py-1 bg-tertiary-fixed/30 text-on-tertiary-container border border-tertiary-fixed/50 rounded text-[10px] font-bold uppercase tracking-tight"
+                              >Analysis Complete</span
+                            >
+                          </td>
+                          <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                              <div
+                                class="flex-1 h-1.5 bg-outline-variant rounded-full overflow-hidden"
+                              >
+                                <div
+                                  class="h-full bg-tertiary-container w-[75%]"
+                                ></div>
+                              </div>
+                              <span
+                                class="text-[10px] font-bold text-on-tertiary-container"
+                                >75%</span
+                              >
+                            </div>
+                          </td>
+                          <td class="px-6 py-4 text-right">
+                            <button
+                              class="material-symbols-outlined text-outline-variant group-hover:text-secondary"
+                            >
+                              arrow_forward_ios
+                            </button>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors group">
+                          <td class="px-6 py-4">
+                            <div class="font-bold text-on-surface">
+                              Quantum Logistics vs. NY City
+                            </div>
+                            <div class="text-xs text-on-surface-variant">
+                              CIV-2024-0122
+                            </div>
+                          </td>
+                          <td class="px-6 py-4 text-on-surface-variant">
+                            John Doe (Logistics Mgr)
+                          </td>
+                          <td class="px-6 py-4">
+                            <span
+                              class="px-2 py-1 bg-surface-container text-outline-variant border border-outline-variant/50 rounded text-[10px] font-bold uppercase tracking-tight"
+                              >Processing</span
+                            >
+                          </td>
+                          <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                              <div
+                                class="flex-1 h-1.5 bg-outline-variant rounded-full overflow-hidden relative"
+                              >
+                                <div
+                                  class="h-full bg-outline w-[30%] animate-pulse"
+                                ></div>
+                              </div>
+                              <span class="text-[10px] font-bold text-outline"
+                                >30%</span
+                              >
+                            </div>
+                          </td>
+                          <td class="px-6 py-4 text-right">
+                            <button
+                              class="material-symbols-outlined text-outline-variant group-hover:text-secondary"
+                            >
+                              arrow_forward_ios
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <!-- Sidebar: Recent Activity & Calendar -->
+              <div class="col-span-12 lg:col-span-4 space-y-gutter">
+                <!-- Activity Feed -->
+                <div
+                  class="bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col h-full max-h-[500px]"
+                >
+                  <div class="px-6 py-4 border-b border-outline-variant">
+                    <h3 class="font-title-lg text-title-lg text-on-surface">
+                      Recent Activity
+                    </h3>
+                  </div>
+                  <div
+                    class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar"
+                  >
+                    <div class="flex gap-4">
+                      <div
+                        class="shrink-0 w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center"
+                      >
+                        <span
+                          class="material-symbols-outlined text-secondary text-sm"
+                          >history_edu</span
+                        >
+                      </div>
+                      <div>
+                        <p class="font-body-md text-sm text-on-surface">
+                          <span class="font-bold">Script Generated</span> for
+                          the Vance deposition in
+                          <span class="italic">Miller Patent Dispute</span>.
+                        </p>
+                        <span class="text-xs text-on-surface-variant opacity-60"
+                          >12 minutes ago</span
+                        >
+                      </div>
+                    </div>
+                    <div class="flex gap-4">
+                      <div
+                        class="shrink-0 w-8 h-8 rounded-full bg-tertiary-fixed/30 flex items-center justify-center"
+                      >
+                        <span
+                          class="material-symbols-outlined text-on-tertiary-container text-sm"
+                          >psychology</span
+                        >
+                      </div>
+                      <div>
+                        <p class="font-body-md text-sm text-on-surface">
+                          AI detected
+                          <span class="font-bold">contradictory evidence</span>
+                          in Exhibit 24a (Stellar Corp Case).
+                        </p>
+                        <span class="text-xs text-on-surface-variant opacity-60"
+                          >2 hours ago</span
+                        >
+                      </div>
+                    </div>
+                    <div class="flex gap-4">
+                      <div
+                        class="shrink-0 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"
+                      >
+                        <span
+                          class="material-symbols-outlined text-outline text-sm"
+                          >upload_file</span
+                        >
+                      </div>
+                      <div>
+                        <p class="font-body-md text-sm text-on-surface">
+                          <span class="font-bold">34 new documents</span>
+                          uploaded to Quantum Logistics matter.
+                        </p>
+                        <span class="text-xs text-on-surface-variant opacity-60"
+                          >Yesterday at 4:15 PM</span
+                        >
+                      </div>
+                    </div>
+                    <div class="flex gap-4">
+                      <div
+                        class="shrink-0 w-8 h-8 rounded-full bg-error-container/40 flex items-center justify-center"
+                      >
+                        <span
+                          class="material-symbols-outlined text-error text-sm"
+                          >warning</span
+                        >
+                      </div>
+                      <div>
+                        <p class="font-body-md text-sm text-on-surface">
+                          <span class="font-bold">Deadline Alert:</span>
+                          Deposition script for Anderson vs. Stellar due
+                          tomorrow.
+                        </p>
+                        <span class="text-xs text-on-surface-variant opacity-60"
+                          >Yesterday at 11:30 AM</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Visual Callout: Scripting Environment -->
+                <div
+                  class="relative bg-primary-container rounded-xl p-8 overflow-hidden group"
+                >
+                  <div class="relative z-10">
+                    <h4
+                      class="font-headline-md text-headline-md text-inverse-on-surface mb-2"
+                    >
+                      Refine Scripts in Real-Time
+                    </h4>
+                    <p
+                      class="text-on-primary-container font-body-md text-sm mb-6"
+                    >
+                      Our new Workspace allows AI to suggest counter-arguments
+                      while you draft questions.
+                    </p>
+                    <button
+                      class="text-on-secondary-container bg-secondary-container px-4 py-2 rounded font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all"
+                    >
+                      Enter Workspace
+                    </button>
+                  </div>
+                  <div
+                    class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-500"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[160px] text-on-surface"
+                      >gavel</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- Mobile Bottom NavBar (Suppressed on large screens as per Destination Rule) -->
+    <div
+      class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface border-t border-outline-variant flex items-center justify-around z-50"
+    >
+      <button class="flex flex-col items-center gap-1 text-secondary">
+        <span class="material-symbols-outlined" data-icon="dashboard"
+          >dashboard</span
+        >
+        <span class="text-[10px] font-bold">Dash</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined" data-icon="folder_open"
+          >folder_open</span
+        >
+        <span class="text-[10px]">Cases</span>
+      </button>
+      <button
+        class="w-12 h-12 bg-primary rounded-full -mt-10 border-4 border-surface shadow-lg flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined text-on-primary" data-icon="add"
+          >add</span
+        >
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined" data-icon="analytics"
+          >analytics</span
+        >
+        <span class="text-[10px]">Issues</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined" data-icon="settings"
+          >settings</span
+        >
+        <span class="text-[10px]">Settings</span>
+      </button>
+    </div>
+    <script>
+      // Simple micro-interaction for rows
+      document.querySelectorAll("tbody tr").forEach((row) => {
+        row.addEventListener("click", () => {
+          row.style.transform = "scale(0.99)";
+          setTimeout(() => {
+            row.style.transform = "scale(1)";
+          }, 100);
+        });
+      });
+    </script>
+  </body>
+</html>
